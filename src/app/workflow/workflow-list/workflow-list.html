@@ -1,0 +1,12 @@
+<div class="workflow-list">
+  <h2>Workflows</h2>
+  <div class="list-group">
+    <a *ngFor="let workflow of workflows" 
+       [routerLink]="['/workflows', workflow.id]"
+       class="list-group-item list-group-item-action">
+      <h5>{{ workflow.name }}</h5>
+      <p>{{ workflow.description }}</p>
+      <small>Tasks: {{ workflow.tasks.length }}</small>
+    </a>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<div class="task" [ngClass]="'status-' + task.status">
+  <div class="task-header">
+    <h3>{{ task.name }}</h3>
+    <div class="task-status">
+      <mat-form-field appearance="outline">
+        <mat-label>Task status</mat-label>
+        <mat-select [(ngModel)]="task.status" (selectionChange)="onStatusChange($event.value)">
+          <mat-option *ngFor="let status of statuses" [value]="status">
+            {{ status }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+  <p>{{ task.description }}</p>
+  
+  <div class="steps">
+    <h4>Steps</h4>
+    <div *ngFor="let step of task.steps" class="step">
+      <app-step-item 
+        [step]="step"
+        (statusChange)="onStepStatusChange(step.id, $event)">
+      </app-step-item>
+    </div>
+  </div>
+</div>
